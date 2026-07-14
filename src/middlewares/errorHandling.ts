@@ -1,9 +1,17 @@
+import { Request, Response, NextFunction } from "express";
 import { AppError } from "../utils/AppError";
+import { ZodError } from "zod";
 
-export function errorHandling(err: Error, req: any, res: any, next: any) {
+export function errorHandling(err: Error, req: Request, res: Response, _: NextFunction) {
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       message: err.message,
+    });
+  }
+  if (err instanceof ZodError) {
+    return res.status(400).json({
+      message: "Validation failed",
+      issues: err.format(),
     });
   }
   return res.status(500).json({
