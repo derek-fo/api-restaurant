@@ -7,8 +7,8 @@ const tableSessionsController = new TableSessionsController();
 const tableSessionsRoutes = Router();
 
 tableSessionsRoutes.post('/', tableSessionsController.create)
-tableSessionsRoutes.put('/:id', tableSessionsController.update)
-tableSessionsRoutes.delete('/:id', tableSessionsController.delete)
+tableSessionsRoutes.get('/', tableSessionsController.index)
+tableSessionsRoutes.patch('/:id', tableSessionsController.update)
 
 
 
