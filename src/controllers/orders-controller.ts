@@ -46,6 +46,16 @@ if (!product) {
       next(error);
     }
   }
+
+  async index(req: Request, res: Response, next: NextFunction) {
+    try {
+      const orders = await knex<OrderRepository>("orders").select();
+
+      return res.json(orders);
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 export { OrdersController };
