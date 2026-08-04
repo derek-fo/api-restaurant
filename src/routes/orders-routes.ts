@@ -6,5 +6,6 @@ const ordersRoutes = Router();
 const ordersController = new OrdersController();
 
 ordersRoutes.post("/", ordersController.create);
+ordersRoutes.get("/session-table/:id", ordersController.index);
 
 export { ordersRoutes };
